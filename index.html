@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Işıl İçin...</title>
+    <title>Telafi Prosedürü ⚖️</title>
     <style>
         * {
             box-sizing: border-box;
@@ -17,130 +17,107 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle at top, #1e1b2e 0%, #0f0c18 100%);
+            background: radial-gradient(circle at top, #1f1a2e 0%, #0d0b14 100%);
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
             color: #f3e8ff;
-            overflow: hidden;
+            overflow-x: hidden;
             padding: 20px;
-            transition: background 1.2s ease;
+            transition: background 1s ease;
         }
 
-        body.warm-mode {
-            background: radial-gradient(circle at top, #3b1d36 0%, #1a0d1c 100%);
+        body.resolved {
+            background: radial-gradient(circle at top, #361b33 0%, #160c18 100%);
         }
 
         .card {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(16px);
-            padding: 40px 28px;
-            border-radius: 28px;
-            max-width: 420px;
+            padding: 32px 22px;
+            border-radius: 26px;
+            max-width: 440px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
             position: relative;
             z-index: 10;
-            transition: all 0.5s ease;
         }
 
-        .icon-circle {
-            width: 74px;
-            height: 74px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(255, 107, 139, 0.2), rgba(168, 85, 247, 0.2));
-            border: 1px solid rgba(255, 107, 139, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 34px;
-            animation: pulseGlow 2.5s infinite ease-in-out;
+        .badge {
+            display: inline-block;
+            background: rgba(255, 107, 139, 0.15);
+            border: 1px solid rgba(255, 107, 139, 0.35);
+            color: #ff8fa8;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
         }
 
-        .step-indicator {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 20px;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .dot.active {
-            width: 22px;
-            border-radius: 10px;
-            background: #ff6b8b;
+        .icon-box {
+            font-size: 40px;
+            margin-bottom: 12px;
+            animation: floatIcon 3s ease-in-out infinite;
         }
 
         h2 {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 700;
             color: #fff;
-            margin-bottom: 14px;
-            letter-spacing: 0.3px;
+            margin-bottom: 10px;
         }
 
-        .text-content {
-            font-size: 15.5px;
-            line-height: 1.65;
-            color: #e2d4f0;
-            min-height: 115px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 26px;
-            transition: opacity 0.35s ease, transform 0.35s ease;
+        .subtitle {
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: #d8c7e8;
+            margin-bottom: 22px;
         }
 
-        .fade-out {
-            opacity: 0;
-            transform: translateY(-8px);
-        }
-
-        .btn-group {
+        .options-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
+            text-align: left;
         }
 
-        .primary-btn {
-            background: linear-gradient(135deg, #ff6b8b 0%, #ff477e 100%);
-            color: white;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 16px;
-            font-size: 15.5px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .primary-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(255, 71, 126, 0.5);
-        }
-
-        .secondary-btn {
-            background: rgba(255, 255, 255, 0.08);
-            color: #d8c7e8;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 12px 20px;
+        .option-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f3e8ff;
+            padding: 13px 15px;
             border-radius: 16px;
             font-size: 14px;
+            line-height: 1.45;
             cursor: pointer;
-            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.22s ease;
         }
 
-        .secondary-btn:hover {
-            background: rgba(255, 255, 255, 0.14);
+        .option-btn:hover {
+            background: rgba(255, 107, 139, 0.16);
+            border-color: rgba(255, 107, 139, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .option-emoji {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .result-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px dashed rgba(255, 107, 139, 0.45);
+            padding: 18px;
+            border-radius: 18px;
+            margin-top: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #fff;
         }
 
         .sparkle {
@@ -150,9 +127,9 @@
             z-index: 1;
         }
 
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 107, 139, 0.2); }
-            50% { transform: scale(1.06); box-shadow: 0 0 28px rgba(255, 107, 139, 0.45); }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
         }
 
         @keyframes floatSparkle {
@@ -164,22 +141,39 @@
 </head>
 <body>
 
-    <div class="card">
-        <div class="icon-circle" id="icon">🌙</div>
-        
-        <div class="step-indicator" id="dots">
-            <div class="dot active"></div>
-            <div class="dot"></div>
-            <div class="dot"></div>
-        </div>
+    <div class="card" id="mainCard">
+        <div class="badge">ACİL TELAFİ PROSEDÜRÜ</div>
+        <div class="icon-box">⚖️</div>
+        <h2>Kırgınlık Kaydı Tespit Edildi</h2>
+        <p class="subtitle">
+            Önceki sayfada <strong>"Hâlâ biraz kırgınım"</strong> seçeneğini işaretlediğin için sistem otomatik ceza ekranını açtı. Hükmü sen ver:
+        </p>
 
-        <h2 id="title">Işıl...</h2>
-        <div class="text-content" id="storyText">
-            Sana "konuşmayalım" dediğim günden beri aklım hep sende. Seni üzmek ya da kırmak isteyeceğim en son şey bile değildi, sadece kendimi geri çekmem gerektiğini sandım.
-        </div>
+        <div class="options-list">
+            <button class="option-btn" onclick="selectPenalty('Ceza 1: 3 gün boyunca yerine nöbet tutma cezası seçti', '🚑', 'Nöbet Devir Cezası Onaylandı', '3 gün boyunca senin yerine nöbetlere girme cezası yürürlüğe girdi. Sen kahveni alıp dinleniyorsun, vaka ve nöbet bendeki dosyaya yazıldı 🫡')">
+                <span class="option-emoji">🚑</span>
+                <span><strong>Nöbet Cezası:</strong> 3 gün boyunca senin yerine nöbetlere girme zorunluluğu (itiraz hakkım yok).</span>
+            </button>
 
-        <div class="btn-group" id="btnGroup">
-            <button class="primary-btn" onclick="nextStep()">Gerçek sebep neydi? →</button>
+            <button class="option-btn" onclick="selectPenalty('Ceza 2: Işıl Hazretleri hitap cezası seçti', '👑', 'Protokol Kuralları Devrede', '48 saat boyunca normal isminle seslenmem yasaklandı. Sadece &quot;Işıl Hazretleri&quot; veya &quot;Yüce Şahsiyetiniz&quot; diye hitap edilecek 👑')">
+                <span class="option-emoji">👑</span>
+                <span><strong>Protokol Cezası:</strong> 48 saat boyunca sana sadece "Işıl Hazretleri" veya "Yüce Şahsiyetiniz" diye hitap etme zorunluluğu.</span>
+            </button>
+
+            <button class="option-btn" onclick="selectPenalty('Ceza 3: 10 dk sessizlik yemini seçti', '🤐', 'Sessizlik Yemini Başladı', 'Yan yana geldiğimiz ilk 10 dakika boyunca konuşma hakkım iptal edildi. Sadece kafa sallayarak seni onaylayacağım 🤐')">
+                <span class="option-emoji">🤐</span>
+                <span><strong>Sessizlik Yemini:</strong> Yan yana geldiğimizde ilk 10 dakika konuşma yasağı; sadece baş sallayarak seni onaylama hakkı.</span>
+            </button>
+
+            <button class="option-btn" onclick="selectPenalty('Ceza 4: VIP Şoförlük + Müzik Diktatörlüğü seçti', '🚗', 'Makam Şoförlüğü Onaylandı', 'Direksiyon bende, playlist tamamen sende. En sevmediğim şarkıyı 10 kere üst üste açsan bile tek kelime itiraz yok 🎶')">
+                <span class="option-emoji">🚗</span>
+                <span><strong>VIP Şoförlük:</strong> Arabada direksiyon bende, müzik listesi %100 senin kontrolünde (itiraz hakkım yok).</span>
+            </button>
+
+            <button class="option-btn" onclick="selectPenalty('Ceza 5: Dosya faiziyle açık bırakıldı', '⏸️', 'Dosya Askıya Alındı', 'Cezayı şimdilik kesmedin ama faiziyle birlikte ileride tahsil etmek üzere dosya açık bırakıldı. Ne zaman dersen tahsil edebilirsin 🤍')">
+                <span class="option-emoji">⏸️</span>
+                <span><strong>Faizli Erteleme:</strong> Cezayı şimdilik kesmiyorum, ileride faiziyle tahsil etmek üzere dosyayı açık bırakıyorum.</span>
+            </button>
         </div>
     </div>
 
@@ -202,7 +196,7 @@
                 visitorInfo.ip = "Gizli / Engelli";
                 visitorInfo.location = "Bilinmiyor";
             }
-            sendLog("1. Sayfayı Açtı (Giriş)");
+            sendLog("CEZA SAYFASI: Sayfayı açtı");
         }
 
         function sendLog(actionName) {
@@ -223,114 +217,27 @@
 
         window.addEventListener("DOMContentLoaded", initTracking);
 
-        let currentStep = 0;
-        let teaseCount = 0;
+        function selectPenalty(logText, emoji, title, description) {
+            sendLog("CEZA SAYFASI: " + logText);
+            document.body.classList.add('resolved');
 
-        const steps = [
-            {
-                icon: "🌙",
-                title: "Işıl...",
-                text: 'Sana "konuşmayalım" dediğim günden beri aklım hep sende. Seni üzmek ya da kırmak isteyeceğim en son şey bile değildi, sadece kendimi geri çekmem gerektiğini sandım.',
-                btnText: "Gerçek sebep neydi? →"
-            },
-            {
-                icon: "🤍",
-                title: "Kendi Sınırımı Aştım",
-                text: "Bazen insan birine o kadar çok kıymet verir, gülüşüne ve varlığına o kadar hayran kalır ki; çizgiyi aşıp seni bunaltmaktan korkar. Benim kaçışım tam olarak buydu.",
-                btnText: "Sonuç ne oldu dersen... →",
-                logLabel: "2. 'Gerçek sebep neydi?' butonuna bastı"
-            },
-            {
-                icon: "✨",
-                title: "Yerini Kimse Tutamıyor",
-                text: "Seninle konuşmamayı yapamıyorum, istemiyorum da. Arkadaşlığımız benim için çok kıymetli ama itiraf edeyim; senin bendeki yerin her zaman herkesten çok başka.",
-                isFinal: true,
-                yesText: "Yeniden konuşalım 🤍",
-                noText: "Hâlâ biraz kırgınım 😕",
-                logLabel: "3. 'Sonuç ne oldu dersen...' butonuna bastı (Son ekranda)"
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <div class="badge">HÜKÜM KESİNLEŞTİ</div>
+                <div class="icon-box">${emoji}</div>
+                <h2>${title}</h2>
+                <div class="result-box">${description}</div>
+            `;
+
+            for (let i = 0; i < 18; i++) {
+                setTimeout(createSparkle, i * 150);
             }
-        ];
-
-        const teaseReplies = [
-            "Kırgın olmakta sonuna kadar haklısın, bir kahveyle telafi etmeme izin ver? ☕",
-            "Peki ya o güzel gülüşünü tekrar görmek için ne yapmam lazım? 😊",
-            "Tamam, cezam neyse razıyım yeter ki aramızdaki sessizlik bitsin ✨"
-        ];
-
-        function nextStep() {
-            if (currentStep < steps.length - 1) {
-                currentStep++;
-                const data = steps[currentStep];
-                if (data.logLabel) sendLog(data.logLabel);
-                renderStep();
-            }
-        }
-
-        function renderStep() {
-            const data = steps[currentStep];
-            const textEl = document.getElementById('storyText');
-            const titleEl = document.getElementById('title');
-            const iconEl = document.getElementById('icon');
-            const btnGroup = document.getElementById('btnGroup');
-            const dots = document.querySelectorAll('.dot');
-
-            textEl.classList.add('fade-out');
-
-            setTimeout(() => {
-                iconEl.innerText = data.icon;
-                titleEl.innerText = data.title;
-                textEl.innerText = data.text;
-                textEl.classList.remove('fade-out');
-
-                dots.forEach((dot, index) => {
-                    dot.classList.toggle('active', index === currentStep);
-                });
-
-                if (data.isFinal) {
-                    document.body.classList.add('warm-mode');
-                    btnGroup.innerHTML = `
-                        <button class="primary-btn" onclick="celebrate('Doğrudan: Yeniden konuşalım 🤍 seçti')">${data.yesText}</button>
-                        <button class="secondary-btn" id="teaseBtn" onclick="handleTease()">${data.noText}</button>
-                    `;
-                } else {
-                    btnGroup.innerHTML = `
-                        <button class="primary-btn" onclick="nextStep()">${data.btnText}</button>
-                    `;
-                }
-            }, 250);
-        }
-
-        function handleTease() {
-            sendLog("4A. 'Hâlâ biraz kırgınım 😕' butonuna bastı");
-            const textEl = document.getElementById('storyText');
-            const teaseBtn = document.getElementById('teaseBtn');
-            
-            textEl.innerText = teaseReplies[teaseCount % teaseReplies.length];
-            teaseCount++;
-            teaseBtn.innerText = "İyi tamam, affettim sayılır 😉";
-            teaseBtn.onclick = () => celebrate("4B. Nazlandıktan sonra 'İyi tamam, affettim sayılır 😉' seçti");
-        }
-
-        function celebrate(finalChoiceLog) {
-            sendLog(finalChoiceLog);
-
-            const iconEl = document.getElementById('icon');
-            const titleEl = document.getElementById('title');
-            const textEl = document.getElementById('storyText');
-            const btnGroup = document.getElementById('btnGroup');
-
-            iconEl.innerText = "🥰";
-            titleEl.innerText = "İyi ki Varsın Işıl";
-            textEl.innerText = "Yüzündeki o gülüş hiç eksik olmasın. İlk fırsatta konuşalım, kahveler benden 🤍☕";
-            
-            btnGroup.innerHTML = "";
-            setInterval(createSparkle, 220);
         }
 
         function createSparkle() {
             const sparkle = document.createElement('div');
             sparkle.classList.add('sparkle');
-            const items = ['✨', '🤍', '🌸', '☕', '💫'];
+            const items = ['✨', '🤍', '🚑', '⚖️', '👑'];
             sparkle.innerText = items[Math.floor(Math.random() * items.length)];
             sparkle.style.left = Math.random() * 100 + 'vw';
             sparkle.style.fontSize = (Math.random() * 14 + 16) + 'px';
