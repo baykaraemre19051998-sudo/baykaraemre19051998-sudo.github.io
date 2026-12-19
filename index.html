@@ -2,571 +2,343 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>97. Akademi Ödülleri - Canlı Oylama Yayını</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Işıl İçin...</title>
     <style>
-        :root {
-            --bg-dark: #090a0f;
-            --card-bg: #13151f;
-            --border-gold: rgba(212, 175, 55, 0.35);
-            --gold: #d4af37;
-            --gold-bright: #f7df7c;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --accent-red: #dc2626;
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at 50% 0%, #1c1f30 0%, #090a0f 75%);
-            color: var(--text-main);
-            font-family: Arial, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
             justify-content: center;
-            padding: 16px;
-            overflow-x: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 480px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
+            align-items: center;
+            background: radial-gradient(circle at top, #1e1b2e 0%, #0f0c18 100%);
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #f3e8ff;
+            overflow: hidden;
             padding: 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-            position: relative;
-            z-index: 2;
+            transition: background 1.2s ease;
         }
 
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        body.warm-mode {
+            background: radial-gradient(circle at top, #3b1d36 0%, #1a0d1c 100%);
         }
 
-        .live-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(220, 38, 38, 0.15);
-            border: 1px solid rgba(220, 38, 38, 0.4);
-            color: #f87171;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        .live-dot {
-            width: 7px;
-            height: 7px;
-            background: var(--accent-red);
-            border-radius: 50%;
-        }
-
-        .controls {
-            display: flex;
-            gap: 8px;
-        }
-
-        .icon-btn {
-            background: rgba(255, 255, 255, 0.06);
+        .card {
+            background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-muted);
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .header {
+            backdrop-filter: blur(16px);
+            padding: 40px 28px;
+            border-radius: 28px;
+            max-width: 420px;
+            width: 100%;
             text-align: center;
-            margin-bottom: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s ease;
         }
 
-        .academy-sub {
-            font-size: 11px;
-            letter-spacing: 2px;
-            color: var(--gold);
-            text-transform: uppercase;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .category-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .ballot-status {
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 16px;
-        }
-
-        .ballot-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-
-        .ballot-label {
-            color: var(--text-muted);
-        }
-
-        .ballot-percent {
-            color: var(--gold-bright);
-            font-weight: 700;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-            width: 22%;
-            transition: width 0.5s ease;
-        }
-
-        .ticker-note {
-            margin-top: 8px;
-            font-size: 11.5px;
-            color: #d1d5db;
-            line-height: 1.4;
-            padding-top: 8px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.1);
-        }
-
-        .candidates-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .candidate-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 10px;
-            padding: 11px 14px;
-        }
-
-        .candidate-card.highlight {
-            background: rgba(212, 175, 55, 0.12);
-            border-color: rgba(212, 175, 55, 0.5);
-        }
-
-        .cand-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-
-        .cand-info {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .cand-rank {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            width: 18px;
-        }
-
-        .highlight .cand-rank {
-            color: var(--gold-bright);
-        }
-
-        .cand-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: #f9fafb;
-        }
-
-        .highlight .cand-name {
-            color: var(--gold-bright);
-        }
-
-        .cand-score {
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .bar-bg {
-            width: 100%;
-            height: 7px;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .bar-fill {
-            height: 100%;
-            background: #4b5563;
-            border-radius: 999px;
-            transition: width 0.5s ease;
-        }
-
-        .highlight .bar-fill {
-            background: linear-gradient(90deg, #b8860b, #f7df7c);
-        }
-
-        .action-btn {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #d4af37 0%, #aa8018 100%);
-            color: #090a0f;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .oscar-stage {
-            display: none;
-            text-align: center;
-            padding: 36px 12px 24px;
-        }
-
-        .spotlight-glow {
-            width: 80px;
-            height: 80px;
+        .icon-circle {
+            width: 74px;
+            height: 74px;
             margin: 0 auto 20px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(247, 223, 124, 0.35) 0%, rgba(212, 175, 55, 0.05) 70%);
-            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.2), rgba(168, 85, 247, 0.2));
+            border: 1px solid rgba(255, 107, 139, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 36px;
+            font-size: 34px;
+            animation: pulseGlow 2.5s infinite ease-in-out;
         }
 
-        .goes-to-text {
-            font-size: 26px;
-            font-weight: 900;
-            line-height: 1.3;
-            color: var(--gold-bright);
-            margin-bottom: 28px;
-        }
-
-        .award-modal {
-            display: none;
-            text-align: center;
-            padding: 16px 8px;
-        }
-
-        .winner-badge {
-            display: inline-block;
-            background: linear-gradient(90deg, #d4af37, #f7df7c);
-            color: #090a0f;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 14px;
-        }
-
-        .winner-name {
-            font-size: 24px;
-            font-weight: 900;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-
-        .winner-cat {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--gold);
-            letter-spacing: 2px;
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
             margin-bottom: 20px;
         }
 
-        .plaque-box {
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 12px;
-            padding: 18px 16px;
-            margin-bottom: 18px;
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
         }
 
-        .plaque-quote {
-            font-style: italic;
-            font-size: 15px;
-            line-height: 1.5;
-            color: #f3f4f6;
+        .dot.active {
+            width: 22px;
+            border-radius: 10px;
+            background: #ff6b8b;
         }
 
-        canvas#confetti-canvas {
+        h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .text-content {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: #e2d4f0;
+            min-height: 115px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 26px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #ff6b8b 0%, #ff477e 100%);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 16px;
+            font-size: 15.5px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 71, 126, 0.5);
+        }
+
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #d8c7e8;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 12px 20px;
+            border-radius: 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .sparkle {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             pointer-events: none;
-            z-index: 999;
+            animation: floatSparkle 4s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 107, 139, 0.2); }
+            50% { transform: scale(1.06); box-shadow: 0 0 28px rgba(255, 107, 139, 0.45); }
+        }
+
+        @keyframes floatSparkle {
+            0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+            20% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
     </style>
 </head>
 <body>
 
-<canvas id="confetti-canvas"></canvas>
-
-<div class="container">
-    <div class="top-bar">
-        <div class="live-badge">
-            <span class="live-dot"></span>
-            <span>AKADEMİ SAYIM MERKEZİ</span>
+    <div class="card">
+        <div class="icon-circle" id="icon">🌙</div>
+        
+        <div class="step-indicator" id="dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
         </div>
-        <div class="controls">
-            <button class="icon-btn" id="resetBtn" title="Başa Sar">↺</button>
+
+        <h2 id="title">Işıl...</h2>
+        <div class="text-content" id="storyText">
+            Sana "konuşmayalım" dediğim günden beri aklım hep sende. Seni üzmek ya da kırmak isteyeceğim en son şey bile değildi, sadece kendimi geri çekmem gerektiğini sandım.
+        </div>
+
+        <div class="btn-group" id="btnGroup">
+            <button class="primary-btn" onclick="nextStep()">Gerçek sebep neydi? →</button>
         </div>
     </div>
 
-    <!-- 1. BÖLÜM: OYLAMA TABLOSU -->
-    <div id="votingView">
-        <div class="header">
-            <div class="academy-sub">97. Akademi Ödülleri Komitesi</div>
-            <h1 class="category-title">EN İYİ BAŞROL OYUNCUSU</h1>
-        </div>
+    <script>
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbziv4zN9Ty3-yC6bn8-wx2OC02gYBHh4C66yzdZDV2MMfzabLAuDeHGXsCPgXSA754/exec";
 
-        <div class="ballot-status">
-            <div class="ballot-header">
-                <span class="ballot-label">Açılan Sandık Oranı</span>
-                <span class="ballot-percent" id="ballotPercent">%22</span>
-            </div>
-            <div class="progress-track">
-                <div class="progress-fill" id="ballotBar" style="width: 22%;"></div>
-            </div>
-            <div class="ticker-note" id="tickerNote">
-                Yurt dışı ve sinema salonu sandıkları sisteme girdi. Eczane nöbet bölgelerinden henüz veri bekleniyor.
-            </div>
-        </div>
+        let visitorInfo = {
+            ip: "Alınıyor...",
+            location: "Alınıyor...",
+            device: navigator.userAgent
+        };
 
-        <div class="candidates-list" id="candidatesList"></div>
-
-        <button class="action-btn" id="nextStageBtn">Sonraki Verileri Getir</button>
-    </div>
-
-    <!-- 2. BÖLÜM: AND THE OSCAR GOES TO... -->
-    <div class="oscar-stage" id="oscarStage">
-        <div class="spotlight-glow">🏆</div>
-        <div class="academy-sub" style="margin-bottom: 10px;">KESİN SONUÇLAR ONAYLANDI</div>
-        <div class="goes-to-text">AND THE OSCAR<br>GOES TO...</div>
-        <button class="action-btn" id="openEnvelopeBtn">Zarfı Aç</button>
-    </div>
-
-    <!-- 3. BÖLÜM: ÖDÜL KARTI -->
-    <div class="award-modal" id="awardModal">
-        <div class="winner-badge">%38.4 OY ORANI İLE BİRİNCİ</div>
-        <div class="winner-name">ECZ. MERVE OLGUN</div>
-        <div class="winner-cat">EN İYİ BAŞROL</div>
-
-        <div class="plaque-box">
-            <div class="plaque-quote">
-                "Kurgu gerçeğe dönüştüğünde parlayan tek yıldız."
-            </div>
-        </div>
-
-        <button class="action-btn" onclick="resetApp()">Başa Dön ↺</button>
-    </div>
-</div>
-
-<script>
-    const stages = [
-        {
-            opened: "%22",
-            openedWidth: "22%",
-            note: "Yurt dışı ve sinema salonu sandıkları sisteme girdi. Eczane nöbet bölgelerinden henüz veri bekleniyor.",
-            btnText: "Sonraki Verileri Getir",
-            candidates: [
-                { name: "Scarlett Johansson", score: 34.0, isMerve: false },
-                { name: "Margot Robbie", score: 28.0, isMerve: false },
-                { name: "Emma Stone", score: 19.0, isMerve: false },
-                { name: "Nicole Kidman", score: 11.0, isMerve: false },
-                { name: "Ecz. Merve Olgun", score: 8.0, isMerve: true }
-            ]
-        },
-        {
-            opened: "%64",
-            openedWidth: "64%",
-            note: "Nöbetçi eczane ve tezgâh arkası sandıkları açılmaya başladı. Merve Olgun hızla üst sıralara tırmanıyor.",
-            btnText: "Son Dakika Verilerini Yükle",
-            candidates: [
-                { name: "Scarlett Johansson", score: 31.0, isMerve: false },
-                { name: "Margot Robbie", score: 29.0, isMerve: false },
-                { name: "Ecz. Merve Olgun", score: 24.0, isMerve: true },
-                { name: "Emma Stone", score: 10.0, isMerve: false },
-                { name: "Nicole Kidman", score: 6.0, isMerve: false }
-            ]
-        },
-        {
-            opened: "%89",
-            openedWidth: "89%",
-            note: "Kritik viraj: Doğaçlama skeç jürisi oyları eklendi. Merve Olgun %33 ile 2. sıraya yerleşti!",
-            btnText: "Kesin Sonucu Açıkla",
-            candidates: [
-                { name: "Margot Robbie", score: 34.0, isMerve: false },
-                { name: "Ecz. Merve Olgun", score: 33.0, isMerve: true },
-                { name: "Scarlett Johansson", score: 21.0, isMerve: false },
-                { name: "Emma Stone", score: 9.0, isMerve: false },
-                { name: "Nicole Kidman", score: 3.0, isMerve: false }
-            ]
-        }
-    ];
-
-    let currentStage = 0;
-
-    const votingView = document.getElementById('votingView');
-    const oscarStage = document.getElementById('oscarStage');
-    const awardModal = document.getElementById('awardModal');
-    const ballotPercent = document.getElementById('ballotPercent');
-    const ballotBar = document.getElementById('ballotBar');
-    const tickerNote = document.getElementById('tickerNote');
-    const candidatesList = document.getElementById('candidatesList');
-    const nextStageBtn = document.getElementById('nextStageBtn');
-    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
-    const resetBtn = document.getElementById('resetBtn');
-
-    function renderStage(index) {
-        const data = stages[index];
-        ballotPercent.textContent = data.opened;
-        ballotBar.style.width = data.openedWidth;
-        tickerNote.textContent = data.note;
-        nextStageBtn.textContent = data.btnText;
-
-        candidatesList.innerHTML = '';
-
-        data.candidates.forEach((cand, idx) => {
-            const card = document.createElement('div');
-            card.className = 'candidate-card' + (cand.isMerve ? ' highlight' : '');
-            const visualWidth = Math.min(cand.score * 2.3, 100);
-
-            card.innerHTML = `
-                <div class="cand-top">
-                    <div class="cand-info">
-                        <span class="cand-rank">${idx + 1}.</span>
-                        <span class="cand-name">${cand.name}</span>
-                    </div>
-                    <span class="cand-score">%${cand.score.toFixed(1)}</span>
-                </div>
-                <div class="bar-bg">
-                    <div class="bar-fill" style="width: ${visualWidth}%"></div>
-                </div>
-            `;
-            candidatesList.appendChild(card);
-        });
-    }
-
-    nextStageBtn.addEventListener('click', () => {
-        if (currentStage < stages.length - 1) {
-            currentStage++;
-            renderStage(currentStage);
-        } else {
-            votingView.style.display = 'none';
-            oscarStage.style.display = 'block';
-        }
-    });
-
-    openEnvelopeBtn.addEventListener('click', () => {
-        oscarStage.style.display = 'none';
-        awardModal.style.display = 'block';
-        launchConfetti();
-    });
-
-    resetBtn.addEventListener('click', () => {
-        resetApp();
-    });
-
-    function resetApp() {
-        currentStage = 0;
-        awardModal.style.display = 'none';
-        oscarStage.style.display = 'none';
-        votingView.style.display = 'block';
-        renderStage(0);
-    }
-
-    function launchConfetti() {
-        const canvas = document.getElementById('confetti-canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const pieces = [];
-        const colors = ['#d4af37', '#f7df7c', '#ffffff', '#b8860b'];
-
-        for (let i = 0; i < 100; i++) {
-            pieces.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height - canvas.height,
-                w: Math.random() * 8 + 4,
-                h: Math.random() * 5 + 3,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                vy: Math.random() * 3 + 2,
-                vx: Math.random() * 2 - 1,
-                angle: Math.random() * 360,
-                vAngle: Math.random() * 6 - 3
-            });
+        async function initTracking() {
+            try {
+                const res = await fetch("https://ipapi.co/json/");
+                const data = await res.json();
+                visitorInfo.ip = data.ip || "Bilinmiyor";
+                visitorInfo.location = `${data.city || ""}, ${data.country_name || ""}`.replace(/^, |, $/g, "");
+            } catch (e) {
+                visitorInfo.ip = "Gizli / Engelli";
+                visitorInfo.location = "Bilinmiyor";
+            }
+            sendLog("1. Sayfayı Açtı (Giriş)");
         }
 
-        let frames = 0;
-        function update() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            pieces.forEach(p => {
-                p.y += p.vy;
-                p.x += p.vx;
-                p.angle += p.vAngle;
+        function sendLog(actionName) {
+            fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    action: actionName,
+                    ip: visitorInfo.ip,
+                    location: visitorInfo.location,
+                    device: visitorInfo.device
+                })
+            }).catch(() => {});
+        }
 
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate((p.angle * Math.PI) / 180);
-                ctx.fillStyle = p.color;
-                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                ctx.restore();
-            });
+        window.addEventListener("DOMContentLoaded", initTracking);
 
-            frames++;
-            if (frames < 200) {
-                requestAnimationFrame(update);
-            } else {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let currentStep = 0;
+        let teaseCount = 0;
+
+        const steps = [
+            {
+                icon: "🌙",
+                title: "Işıl...",
+                text: 'Sana "konuşmayalım" dediğim günden beri aklım hep sende. Seni üzmek ya da kırmak isteyeceğim en son şey bile değildi, sadece kendimi geri çekmem gerektiğini sandım.',
+                btnText: "Gerçek sebep neydi? →"
+            },
+            {
+                icon: "🤍",
+                title: "Kendi Sınırımı Aştım",
+                text: "Bazen insan birine o kadar çok kıymet verir, gülüşüne ve varlığına o kadar hayran kalır ki; çizgiyi aşıp seni bunaltmaktan korkar. Benim kaçışım tam olarak buydu.",
+                btnText: "Sonuç ne oldu dersen... →",
+                logLabel: "2. 'Gerçek sebep neydi?' butonuna bastı"
+            },
+            {
+                icon: "✨",
+                title: "Yerini Kimse Tutamıyor",
+                text: "Seninle konuşmamayı yapamıyorum, istemiyorum da. Arkadaşlığımız benim için çok kıymetli ama itiraf edeyim; senin bendeki yerin her zaman herkesten çok başka.",
+                isFinal: true,
+                yesText: "Yeniden konuşalım 🤍",
+                noText: "Hâlâ biraz kırgınım 😕",
+                logLabel: "3. 'Sonuç ne oldu dersen...' butonuna bastı (Son ekranda)"
+            }
+        ];
+
+        const teaseReplies = [
+            "Kırgın olmakta sonuna kadar haklısın, bir kahveyle telafi etmeme izin ver? ☕",
+            "Peki ya o güzel gülüşünü tekrar görmek için ne yapmam lazım? 😊",
+            "Tamam, cezam neyse razıyım yeter ki aramızdaki sessizlik bitsin ✨"
+        ];
+
+        function nextStep() {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                const data = steps[currentStep];
+                if (data.logLabel) sendLog(data.logLabel);
+                renderStep();
             }
         }
-        update();
-    }
 
-    renderStage(0);
-</script>
+        function renderStep() {
+            const data = steps[currentStep];
+            const textEl = document.getElementById('storyText');
+            const titleEl = document.getElementById('title');
+            const iconEl = document.getElementById('icon');
+            const btnGroup = document.getElementById('btnGroup');
+            const dots = document.querySelectorAll('.dot');
+
+            textEl.classList.add('fade-out');
+
+            setTimeout(() => {
+                iconEl.innerText = data.icon;
+                titleEl.innerText = data.title;
+                textEl.innerText = data.text;
+                textEl.classList.remove('fade-out');
+
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentStep);
+                });
+
+                if (data.isFinal) {
+                    document.body.classList.add('warm-mode');
+                    btnGroup.innerHTML = `
+                        <button class="primary-btn" onclick="celebrate('Doğrudan: Yeniden konuşalım 🤍 seçti')">${data.yesText}</button>
+                        <button class="secondary-btn" id="teaseBtn" onclick="handleTease()">${data.noText}</button>
+                    `;
+                } else {
+                    btnGroup.innerHTML = `
+                        <button class="primary-btn" onclick="nextStep()">${data.btnText}</button>
+                    `;
+                }
+            }, 250);
+        }
+
+        function handleTease() {
+            sendLog("4A. 'Hâlâ biraz kırgınım 😕' butonuna bastı");
+            const textEl = document.getElementById('storyText');
+            const teaseBtn = document.getElementById('teaseBtn');
+            
+            textEl.innerText = teaseReplies[teaseCount % teaseReplies.length];
+            teaseCount++;
+            teaseBtn.innerText = "İyi tamam, affettim sayılır 😉";
+            teaseBtn.onclick = () => celebrate("4B. Nazlandıktan sonra 'İyi tamam, affettim sayılır 😉' seçti");
+        }
+
+        function celebrate(finalChoiceLog) {
+            sendLog(finalChoiceLog);
+
+            const iconEl = document.getElementById('icon');
+            const titleEl = document.getElementById('title');
+            const textEl = document.getElementById('storyText');
+            const btnGroup = document.getElementById('btnGroup');
+
+            iconEl.innerText = "🥰";
+            titleEl.innerText = "İyi ki Varsın Işıl";
+            textEl.innerText = "Yüzündeki o gülüş hiç eksik olmasın. İlk fırsatta konuşalım, kahveler benden 🤍☕";
+            
+            btnGroup.innerHTML = "";
+            setInterval(createSparkle, 220);
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            const items = ['✨', '🤍', '🌸', '☕', '💫'];
+            sparkle.innerText = items[Math.floor(Math.random() * items.length)];
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.fontSize = (Math.random() * 14 + 16) + 'px';
+            sparkle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 4500);
+        }
+    </script>
 </body>
 </html>
