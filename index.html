@@ -150,27 +150,27 @@
         </p>
 
         <div class="options-list">
-            <button class="option-btn" onclick="selectPenalty('Ceza 1: Işıl Hazretleri hitap cezası seçti', '👑', 'Protokol Kuralları Devrede', '48 saat boyunca normal isminle seslenmem yasaklandı. Sadece &quot;Işıl Hazretleri&quot; veya &quot;Yüce Şahsiyetiniz&quot; diye hitap edilecek 👑')">
+            <button class="option-btn" onclick="selectPenalty('1. Protokol (Hazretleri)', '👑', 'Protokol Kuralları Devrede', '48 saat boyunca normal isminle seslenmem yasaklandı. Sadece &quot;Işıl Hazretleri&quot; veya &quot;Yüce Şahsiyetiniz&quot; diye hitap edilecek 👑')">
                 <span class="option-emoji">👑</span>
                 <span><strong>Protokol Cezası:</strong> 48 saat boyunca sana sadece "Işıl Hazretleri" veya "Yüce Şahsiyetiniz" diye hitap etme zorunluluğu.</span>
             </button>
 
-            <button class="option-btn" onclick="selectPenalty('Ceza 2: 10 dk sessizlik + seçtiği tek kelimeyi söyleme cezası seçti', '🤐', 'Sessizlik Yemini Başladı', 'Yan yana geldiğimiz ilk 10 dakika boyunca normal konuşma hakkım iptal edildi. Senin belirleyeceğin tek bir kelime dışında ağzımdan başka hiçbir şey çıkmayacak 🤐')">
+            <button class="option-btn" onclick="selectPenalty('2. Sessizlik + Tek Kelime', '🤐', 'Sessizlik Yemini Başladı', 'Yan yana geldiğimiz ilk 10 dakika boyunca normal konuşma hakkım iptal edildi. Senin belirleyeceğin tek bir kelime dışında ağzımdan başka hiçbir şey çıkmayacak 🤐')">
                 <span class="option-emoji">🤐</span>
                 <span><strong>Sessizlik Yemini:</strong> Yan yana geldiğimizde ilk 10 dakika konuşma yasağı; sadece senin seçeceğin tek bir kelimeyi söyleme hakkı.</span>
             </button>
 
-            <button class="option-btn" onclick="selectPenalty('Ceza 3: 3 gün sabah Americano kuryeliği seçti', '☕', 'Sabah Kuryeliği Onaylandı', '3 gün boyunca sabah sade Americano servisin ayağına kadar teslim edilecek ve her seferinde &quot;Bugün de harika görünüyorsunuz efendim&quot; denecek ☕🫡')">
+            <button class="option-btn" onclick="selectPenalty('3. Sabah Americano', '☕', 'Sabah Kuryeliği Onaylandı', '3 gün boyunca sabah sade Americano servisin ayağına kadar teslim edilecek ve her seferinde &quot;Bugün de harika görünüyorsunuz efendim&quot; denecek ☕🫡')">
                 <span class="option-emoji">☕</span>
                 <span><strong>Sabah Americano Kuryeliği:</strong> 3 gün boyunca sabah sade Americano'nu ayağına getirme ve "Bugün de harika görünüyorsunuz efendim" deme zorunluluğu.</span>
             </button>
 
-            <button class="option-btn" onclick="selectPenalty('Ceza 4: Canlı Radyo Özür Anonsu seçti', '📻', 'Canlı Yayın Cezası Onaylandı', '30 saniye boyunca aşırı ciddi bir radyo spikeri tonuyla &quot;Sayın Işıl Hazretleri&#39;nden kamuoyu önünde özür diliyorum&quot; ses kaydı çekilip gönderilecek 🎙️')">
+            <button class="option-btn" onclick="selectPenalty('4. Radyo Anonsu', '📻', 'Canlı Yayın Cezası Onaylandı', '30 saniye boyunca aşırı ciddi bir radyo spikeri tonuyla &quot;Sayın Işıl Hazretleri&#39;nden kamuoyu önünde özür diliyorum&quot; ses kaydı çekilip gönderilecek 🎙️')">
                 <span class="option-emoji">📻</span>
                 <span><strong>Canlı Radyo Anonsu:</strong> 30 saniyelik resmi bir radyo yayını tonuyla "Sayın Işıl Hazretleri'nden kamuoyu önünde özür diliyorum" ses kaydı gönderme cezası.</span>
             </button>
 
-            <button class="option-btn" onclick="selectPenalty('Ceza 5: Dosya faiziyle açık bırakıldı', '⏸️', 'Dosya Askıya Alındı', 'Cezayı şimdilik kesmedin ama faiziyle birlikte ileride tahsil etmek üzere dosya açık bırakıldı. Ne zaman dersen tahsil edebilirsin 🤍')">
+            <button class="option-btn" onclick="selectPenalty('5. Faizli Erteleme', '⏸️', 'Dosya Askıya Alındı', 'Cezayı şimdilik kesmedin ama faiziyle birlikte ileride tahsil etmek üzere dosya açık bırakıldı. Ne zaman dersen tahsil edebilirsin 🤍')">
                 <span class="option-emoji">⏸️</span>
                 <span><strong>Faizli Erteleme:</strong> Cezayı şimdilik kesmiyorum, ileride faiziyle tahsil etmek üzere dosyayı açık bırakıyorum.</span>
             </button>
@@ -187,20 +187,33 @@
             device: navigator.userAgent
         };
 
-        async function initTracking() {
-            if (hasLoggedOpen || document.visibilityState !== "visible") return;
-            hasLoggedOpen = true;
+        async function fetchLocation() {
+            try {
+                const res = await fetch("https://ipwho.is/");
+                const data = await res.json();
+                if (data && data.success) {
+                    visitorInfo.ip = data.ip || "Bilinmiyor";
+                    visitorInfo.location = `${data.city || ""}, ${data.country || ""}`.replace(/^, |, $/g, "");
+                    return;
+                }
+            } catch (e) {}
 
             try {
-                const res = await fetch("https://ipapi.co/json/");
-                const data = await res.json();
-                visitorInfo.ip = data.ip || "Bilinmiyor";
-                visitorInfo.location = `${data.city || ""}, ${data.country_name || ""}`.replace(/^, |, $/g, "");
+                const res2 = await fetch("https://ipapi.co/json/");
+                const data2 = await res2.json();
+                visitorInfo.ip = data2.ip || "Gizli";
+                visitorInfo.location = `${data2.city || ""}, ${data2.country_name || ""}`.replace(/^, |, $/g, "");
             } catch (e) {
                 visitorInfo.ip = "Gizli / Engelli";
                 visitorInfo.location = "Bilinmiyor";
             }
-            sendLog("CEZA SAYFASI: Sayfayı açtı");
+        }
+
+        async function initTracking() {
+            if (hasLoggedOpen || document.visibilityState !== "visible") return;
+            hasLoggedOpen = true;
+            await fetchLocation();
+            sendLog("Ceza Sayfası Açtı");
         }
 
         function sendLog(actionName) {
@@ -227,7 +240,7 @@
         });
 
         function selectPenalty(logText, emoji, title, description) {
-            sendLog("CEZA SAYFASI: " + logText);
+            sendLog(logText);
             document.body.classList.add('resolved');
 
             const card = document.getElementById('mainCard');
