@@ -150,24 +150,24 @@
         </p>
 
         <div class="options-list">
-            <button class="option-btn" onclick="selectPenalty('Ceza 1: 3 gün boyunca yerine nöbet tutma cezası seçti', '🚑', 'Nöbet Devir Cezası Onaylandı', '3 gün boyunca senin yerine nöbetlere girme cezası yürürlüğe girdi. Sen kahveni alıp dinleniyorsun, vaka ve nöbet bendeki dosyaya yazıldı 🫡')">
-                <span class="option-emoji">🚑</span>
-                <span><strong>Nöbet Cezası:</strong> 3 gün boyunca senin yerine nöbetlere girme zorunluluğu (itiraz hakkım yok).</span>
-            </button>
-
-            <button class="option-btn" onclick="selectPenalty('Ceza 2: Işıl Hazretleri hitap cezası seçti', '👑', 'Protokol Kuralları Devrede', '48 saat boyunca normal isminle seslenmem yasaklandı. Sadece &quot;Işıl Hazretleri&quot; veya &quot;Yüce Şahsiyetiniz&quot; diye hitap edilecek 👑')">
+            <button class="option-btn" onclick="selectPenalty('Ceza 1: Işıl Hazretleri hitap cezası seçti', '👑', 'Protokol Kuralları Devrede', '48 saat boyunca normal isminle seslenmem yasaklandı. Sadece &quot;Işıl Hazretleri&quot; veya &quot;Yüce Şahsiyetiniz&quot; diye hitap edilecek 👑')">
                 <span class="option-emoji">👑</span>
                 <span><strong>Protokol Cezası:</strong> 48 saat boyunca sana sadece "Işıl Hazretleri" veya "Yüce Şahsiyetiniz" diye hitap etme zorunluluğu.</span>
             </button>
 
-            <button class="option-btn" onclick="selectPenalty('Ceza 3: 10 dk sessizlik yemini seçti', '🤐', 'Sessizlik Yemini Başladı', 'Yan yana geldiğimiz ilk 10 dakika boyunca konuşma hakkım iptal edildi. Sadece kafa sallayarak seni onaylayacağım 🤐')">
+            <button class="option-btn" onclick="selectPenalty('Ceza 2: 10 dk sessizlik + seçtiği tek kelimeyi söyleme cezası seçti', '🤐', 'Sessizlik Yemini Başladı', 'Yan yana geldiğimiz ilk 10 dakika boyunca normal konuşma hakkım iptal edildi. Senin belirleyeceğin tek bir kelime dışında ağzımdan başka hiçbir şey çıkmayacak 🤐')">
                 <span class="option-emoji">🤐</span>
-                <span><strong>Sessizlik Yemini:</strong> Yan yana geldiğimizde ilk 10 dakika konuşma yasağı; sadece baş sallayarak seni onaylama hakkı.</span>
+                <span><strong>Sessizlik Yemini:</strong> Yan yana geldiğimizde ilk 10 dakika konuşma yasağı; sadece senin seçeceğin tek bir kelimeyi söyleme hakkı.</span>
             </button>
 
-            <button class="option-btn" onclick="selectPenalty('Ceza 4: VIP Şoförlük + Müzik Diktatörlüğü seçti', '🚗', 'Makam Şoförlüğü Onaylandı', 'Direksiyon bende, playlist tamamen sende. En sevmediğim şarkıyı 10 kere üst üste açsan bile tek kelime itiraz yok 🎶')">
-                <span class="option-emoji">🚗</span>
-                <span><strong>VIP Şoförlük:</strong> Arabada direksiyon bende, müzik listesi %100 senin kontrolünde (itiraz hakkım yok).</span>
+            <button class="option-btn" onclick="selectPenalty('Ceza 3: 3 gün sabah Americano kuryeliği seçti', '☕', 'Sabah Kuryeliği Onaylandı', '3 gün boyunca sabah sade Americano servisin ayağına kadar teslim edilecek ve her seferinde &quot;Bugün de harika görünüyorsunuz efendim&quot; denecek ☕🫡')">
+                <span class="option-emoji">☕</span>
+                <span><strong>Sabah Americano Kuryeliği:</strong> 3 gün boyunca sabah sade Americano'nu ayağına getirme ve "Bugün de harika görünüyorsunuz efendim" deme zorunluluğu.</span>
+            </button>
+
+            <button class="option-btn" onclick="selectPenalty('Ceza 4: Canlı Radyo Özür Anonsu seçti', '📻', 'Canlı Yayın Cezası Onaylandı', '30 saniye boyunca aşırı ciddi bir radyo spikeri tonuyla &quot;Sayın Işıl Hazretleri&#39;nden kamuoyu önünde özür diliyorum&quot; ses kaydı çekilip gönderilecek 🎙️')">
+                <span class="option-emoji">📻</span>
+                <span><strong>Canlı Radyo Anonsu:</strong> 30 saniyelik resmi bir radyo yayını tonuyla "Sayın Işıl Hazretleri'nden kamuoyu önünde özür diliyorum" ses kaydı gönderme cezası.</span>
             </button>
 
             <button class="option-btn" onclick="selectPenalty('Ceza 5: Dosya faiziyle açık bırakıldı', '⏸️', 'Dosya Askıya Alındı', 'Cezayı şimdilik kesmedin ama faiziyle birlikte ileride tahsil etmek üzere dosya açık bırakıldı. Ne zaman dersen tahsil edebilirsin 🤍')">
@@ -237,7 +237,7 @@
         function createSparkle() {
             const sparkle = document.createElement('div');
             sparkle.classList.add('sparkle');
-            const items = ['✨', '🤍', '🚑', '⚖️', '👑'];
+            const items = ['✨', '🤍', '☕', '📻', '👑'];
             sparkle.innerText = items[Math.floor(Math.random() * items.length)];
             sparkle.style.left = Math.random() * 100 + 'vw';
             sparkle.style.fontSize = (Math.random() * 14 + 16) + 'px';
