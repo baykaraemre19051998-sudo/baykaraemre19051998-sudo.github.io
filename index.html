@@ -179,6 +179,7 @@
 
     <script>
         const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbziv4zN9Ty3-yC6bn8-wx2OC02gYBHh4C66yzdZDV2MMfzabLAuDeHGXsCPgXSA754/exec";
+        let hasLoggedOpen = false;
 
         let visitorInfo = {
             ip: "Alınıyor...",
@@ -187,6 +188,9 @@
         };
 
         async function initTracking() {
+            if (hasLoggedOpen || document.visibilityState !== "visible") return;
+            hasLoggedOpen = true;
+
             try {
                 const res = await fetch("https://ipapi.co/json/");
                 const data = await res.json();
@@ -215,7 +219,12 @@
             }).catch(() => {});
         }
 
-        window.addEventListener("DOMContentLoaded", initTracking);
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(initTracking, 1500);
+        });
+        document.addEventListener("visibilitychange", () => {
+            setTimeout(initTracking, 1000);
+        });
 
         function selectPenalty(logText, emoji, title, description) {
             sendLog("CEZA SAYFASI: " + logText);
